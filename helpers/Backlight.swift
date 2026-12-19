@@ -78,7 +78,10 @@ func wake() -> String {
 }
 
 func external() -> String {
-  NSScreen.screens.first { ($0.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID).map { CGDisplayIsBuiltin($0) == 0 } ?? false }?.localizedName ?? ""
+  for screen in NSScreen.screens {
+    if let id = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID, CGDisplayIsBuiltin(id) == 0 { return screen.localizedName }
+  }
+  return ""
 }
 
 func idle() -> String {
