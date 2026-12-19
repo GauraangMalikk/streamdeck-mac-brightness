@@ -58,7 +58,7 @@ func switchOn() -> String? { // nil = it is on
   var ids = [CGDirectDisplayID](repeating: 0, count: 32), n: UInt32 = 0
   let rc = unsafeBitCast(l, to: ListFn.self)(32, &ids, &n)
   let listed = rc == 0 && getenv("BACKLIGHT_TEST_UNLISTED") == nil ? Array(ids.prefix(Int(n))) : []
-  let id = listed.first { CGDisplayIsBuiltin($0) != 0 } ?? lastSeen
+  let id: CGDirectDisplayID = listed.first(where: { CGDisplayIsBuiltin($0) != 0 }) ?? lastSeen
   if listed.contains(id) && CGDisplayIsBuiltin(id) == 0 { return "the laptop screen was not found (\(rc), \(n))" }
   var cfg: CGDisplayConfigRef?
   guard CGBeginDisplayConfiguration(&cfg) == .success else { return "could not change the screens" }
