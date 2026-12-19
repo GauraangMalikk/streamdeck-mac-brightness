@@ -1,0 +1,10 @@
+{
+  "step": 2,
+  "keyStep": 10,
+  "monitor": "",
+  "betterDisplay": { "port": null, "token": "" },
+  "wakeOnLan": "",
+  "push": { "laptop": "toggle", "monitor": "toggle" },
+  "backOn": true,
+  "backLevel": 30
+}

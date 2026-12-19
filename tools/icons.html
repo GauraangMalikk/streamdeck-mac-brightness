@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- The plugin's own icons. Render with tools/render-icons.sh (headless Chrome). Plain white glyphs, like Stream Deck's own. -->
+<meta charset="utf-8">
+<style>html, body { margin: 0; background: transparent; } body { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }</style>
+<body><script>
+const [name, px] = location.hash.slice(1).split('-'), s = Number(px);
+const sun = (fill, stroke) => `<circle cx="50" cy="50" r="17" fill="${fill}" stroke="${stroke}" stroke-width="7"/>` +
+  [0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<line x1="50" y1="14" x2="50" y2="24" stroke="${stroke}" stroke-width="7" stroke-linecap="round" transform="rotate(${a} 50 50)"/>`).join('');
+const glyph = {
+  plugin: `<rect width="100" height="100" rx="22" fill="#111318"/><g transform="translate(14 12) scale(.72)">${sun('#FFC44D', '#FFC44D')}</g><rect x="26" y="78" width="48" height="5" rx="2.5" fill="#fff" opacity=".9"/>`,
+  category: sun('none', '#fff'),
+  laptop: `<rect x="18" y="22" width="64" height="44" rx="5" fill="none" stroke="#fff" stroke-width="7"/><path d="M8 78h84" stroke="#fff" stroke-width="8" stroke-linecap="round"/>`,
+  monitor: `<rect x="10" y="16" width="80" height="52" rx="5" fill="none" stroke="#fff" stroke-width="7"/><path d="M50 68v12M32 84h36" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`,
+}[name];
+document.body.style.width = document.body.style.height = `${s}px`;
+document.body.innerHTML = `<svg width="${s}" height="${s}" viewBox="0 0 100 100">${glyph}</svg>`;
+</script>

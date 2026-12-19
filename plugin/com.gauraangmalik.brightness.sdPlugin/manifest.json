@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.gauraangmalik.brightness",
+  "Name": "Mac Brightness",
+  "Version": "1.0.0.0",
+  "Author": "Gauraang Malik",
+  "Description": "Stream Deck+ knobs for your MacBook's real backlight, all the way down to off, and your external monitor. Laptop screen off? Turn its knob up and it's back.",
+  "URL": "https://github.com/GauraangMalikk/streamdeck-mac-brightness",
+  "Category": "Mac Brightness",
+  "CategoryIcon": "imgs/category",
+  "Icon": "imgs/plugin",
+  "CodePath": "bin/plugin.js",
+  "Nodejs": { "Version": "20" },
+  "SDKVersion": 2,
+  "Software": { "MinimumVersion": "6.6" },
+  "OS": [{ "Platform": "mac", "MinimumVersion": "14" }],
+  "Actions": [
+    {
+      "UUID": "com.gauraangmalik.brightness.laptop",
+      "Name": "Laptop Brightness",
+      "Tooltip": "The MacBook's real backlight. Turn: 2 % a click, down to off. Push: off, or back to where it was.",
+      "Icon": "imgs/laptop",
+      "Controllers": ["Encoder"],
+      "Encoder": { "layout": "$B1", "Icon": "imgs/sun", "TriggerDescription": { "Rotate": "Brightness", "Push": "Off / back on", "Touch": "Read the level again" } },
+      "States": [{ "Image": "imgs/sun" }]
+    },
+    {
+      "UUID": "com.gauraangmalik.brightness.monitor",
+      "Name": "Monitor Brightness",
+      "Tooltip": "An external monitor, through BetterDisplay. Turn: 2 % a click. Push: off, or back to where it was.",
+      "Icon": "imgs/monitor",
+      "Controllers": ["Encoder"],
+      "Encoder": { "layout": "$B1", "Icon": "imgs/sun", "TriggerDescription": { "Rotate": "Brightness", "Push": "Off / back on", "Touch": "Read the level again" } },
+      "States": [{ "Image": "imgs/sun" }]
+    },
+    { "UUID": "com.gauraangmalik.brightness.laptop-up", "Name": "Laptop Brighter", "Tooltip": "Laptop brightness +10 %.", "Icon": "imgs/up", "Controllers": ["Keypad"], "SupportedInMultiActions": true, "States": [{ "Image": "imgs/key-up" }] },
+    { "UUID": "com.gauraangmalik.brightness.laptop-down", "Name": "Laptop Dimmer", "Tooltip": "Laptop brightness -10 %, down to off.", "Icon": "imgs/down", "Controllers": ["Keypad"], "SupportedInMultiActions": true, "States": [{ "Image": "imgs/key-down" }] },
+    { "UUID": "com.gauraangmalik.brightness.monitor-up", "Name": "Monitor Brighter", "Tooltip": "Monitor brightness +10 %.", "Icon": "imgs/up", "Controllers": ["Keypad"], "SupportedInMultiActions": true, "States": [{ "Image": "imgs/key-up" }] },
+    { "UUID": "com.gauraangmalik.brightness.monitor-down", "Name": "Monitor Dimmer", "Tooltip": "Monitor brightness -10 %.", "Icon": "imgs/down", "Controllers": ["Keypad"], "SupportedInMultiActions": true, "States": [{ "Image": "imgs/key-down" }] }
+  ]
+}

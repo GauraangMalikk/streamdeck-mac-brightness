@@ -1,0 +1,6 @@
+# Built on your Mac by install.sh; never committed
+plugin/*.sdPlugin/bin/backlight
+plugin/*.sdPlugin/logs/
+# Your own settings live in ~/Library/Application Support/MacBrightness, not here
+config.json
+.DS_Store
