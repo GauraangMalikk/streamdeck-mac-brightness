@@ -123,6 +123,14 @@ This keeps your settings. `./uninstall.sh --all` removes them too.
 
 This builds the helper into a temporary folder and asks it only harmless questions (the level, the external screen's name, the idle time). It then runs the knobs' logic with fake screens: a fast spin, 0 %, switching on, push, and back at the desk (11 tests). It never changes a screen. GitHub Actions runs it on every push.
 
+## More from my desk
+
+- [mac-music-and-sound](https://github.com/GauraangMalikk/mac-music-and-sound): your AirPlay speaker and your Mac, playing as one
+- [streamdeck-nudges](https://github.com/GauraangMalikk/streamdeck-nudges): your Next Track key shows the song, until it’s time for water
+- [streamdeck-window-dials](https://github.com/GauraangMalikk/streamdeck-window-dials): Stream Deck+ knobs for windows, tabs and apps
+- [thrustmaster-app-shifter](https://github.com/GauraangMalikk/thrustmaster-app-shifter): each gear of a Thrustmaster shifter opens an app
+- [Capture120](https://github.com/GauraangMalikk/Capture120): play your console on your Mac: sharper, smoother, low lag
+
 ## License
 
 MIT.
